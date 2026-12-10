@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.env
+data/raw/
+data/processed/
+data/carrybee.db
+data/*.db.tmp
+*.xlsx
+reports/
+tests/
+scripts/
+looker_studio/

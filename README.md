@@ -5,7 +5,7 @@ Data Analyst Technical Assessment for CarryBee Express Ltd. (a fictitious case s
 - **Task 1 — SQL assessment.** Six questions answered in SQLite. Every query was executed and then re-verified independently in pandas against the original Excel files.
 - **Task 2 — Operations dashboard.** An 11-page web dashboard (HTML/CSS/vanilla JS and Chart.js) on a read-only Flask/SQLite API. The repository also includes Looker Studio datasets and a build guide for the official BI deliverable.
 
-> **Status:** works locally and is fully tested. **Not deployed yet.** No public URL exists until the deployment steps below are completed.
+> **Live dashboard:** https://carrybee-analytics.vercel.app (Vercel). Looker Studio report: pending publication.
 
 ## Answers (from the provided data)
 

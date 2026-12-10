@@ -8,7 +8,7 @@ Task 1 — SQL Assessment · Task 2 — Operations Dashboard
 | Data | 700 closed orders · 4,052 order log events · 48 delivery men · 180 customers |
 | Closure date range | 2026-03-02 → 2026-04-21 |
 | SQL engine | SQLite 3 (all queries executed and verified) |
-| Web dashboard | Deployment pending — see Section 9 (URL not yet available) |
+| Web dashboard | https://carrybee-analytics.vercel.app |
 | Looker Studio report | Pending publication — see Section 9 (URL not yet available) |
 | Report date | 2026-12-10 |
 
@@ -857,7 +857,7 @@ The Operations Intelligence dashboard has eleven pages: Executive Overview, City
 
 | Link | URL / status |
 |---|---|
-| Web dashboard (Vercel) | Not yet deployed. Deploy with the steps in README.md, then regenerate this PDF with DASHBOARD_URL set. |
+| Web dashboard (Vercel) | https://carrybee-analytics.vercel.app |
 | Looker Studio report (official BI deliverable) | Not yet published. Build and share it with looker_studio/LOOKER_STUDIO_GUIDE.md, then regenerate this PDF with LOOKER_STUDIO_URL set. |
 
 Links are never fabricated: they appear here only after the dashboard and report are actually published.
