@@ -6,13 +6,16 @@
   <title>About Project · CarryBee Operations Intelligence</title>
   <meta name="description" content="About the CarryBee Express Operations Intelligence dashboard: scope, architecture, methodology and deliverables.">
   <script>(function(){try{var t=localStorage.getItem("cb-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/images/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/images/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/themes.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
 </head>
 <body>
 <div id="page-root">
@@ -47,7 +50,7 @@
   <section class="grid g-3">
     <div class="card"><div class="card__head"><div><h3>Privacy</h3></div></div><div class="card__body prose"><p>The deployed database replaces customer names with “Customer &lt;id&gt;” and keeps only the city part of each address. No phone numbers or contact details exist in the data or are exposed. Delivery man names are synthetic codes in the source data and are required outputs of Q4 and Q5.</p></div></div>
     <div class="card"><div class="card__head"><div><h3>Security</h3></div></div><div class="card__body prose"><p>The API is read-only: the database opens in immutable read-only mode, every filter is validated against the actual data domain and passed as a bound parameter, sort columns are whitelisted, and no endpoint accepts free-form SQL. Dynamic text is HTML-escaped before rendering.</p></div></div>
-    <div class="card"><div class="card__head"><div><h3>Brand note</h3></div></div><div class="card__body prose"><p>The “CB” mark and yellow/charcoal palette are an original, text-based design created for this assessment. They are not CarryBee's official logo or brand assets.</p></div></div>
+    <div class="card"><div class="card__head"><div><h3>Brand note</h3></div></div><div class="card__body prose"><p>The logo image was supplied by the project author. The yellow/charcoal palette and layout are an original design created for this assessment, which is an independent project and not an official CarryBee product.</p></div></div>
   </section>
 
   <section class="card">
@@ -62,6 +65,7 @@
 <script src="assets/js/filters.js"></script>
 <script src="assets/js/charts.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/motion.js"></script>
 <script src="assets/js/pages/about.js"></script>
 </body>
 </html>

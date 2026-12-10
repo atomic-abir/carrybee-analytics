@@ -20,6 +20,12 @@
   }
 
   function toggle() {
+    // brief color cross-fade between themes (skipped for reduced motion)
+    if (root.classList.contains("motion")) {
+      root.classList.add("theme-switching");
+      clearTimeout(toggle.t);
+      toggle.t = setTimeout(() => root.classList.remove("theme-switching"), 320);
+    }
     apply(current() === "dark" ? "light" : "dark", true);
   }
 

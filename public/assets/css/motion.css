@@ -1,0 +1,112 @@
+/* =====================================================================
+   Motion layer: animation only. Nothing here changes a resting visual
+   state (colors, layout, sizes, shadows); it only animates the way the
+   existing design arrives and responds.
+   - Entrance and reveal rules apply only under <html class="motion">, which
+     motion.js sets. Without JavaScript nothing is ever hidden.
+   - prefers-reduced-motion turns everything off (see responsive.css and the
+     block at the end of this file).
+   ===================================================================== */
+:root {
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --t-micro: 180ms;
+  --t-enter: 420ms;
+}
+
+/* ---------------------------------------------------------- logo (provided image) */
+.brand-logo { display: block; object-fit: contain; background: none; padding: 0; }
+
+/* ---------------------------------------------------------- page entrance */
+@keyframes cb-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes cb-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cb-drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+html.motion .topbar__title { animation: cb-fade var(--t-enter) var(--ease) both; }
+html.motion .content > *:not([data-reveal]) {
+  animation: cb-rise var(--t-enter) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+/* KPI cards stagger in, also after a filter change re-renders them */
+html.motion .kpi-grid > .kpi {
+  animation: cb-rise 380ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+/* ---------------------------------------------------------- scroll reveal */
+html.motion [data-reveal] { opacity: 0; transform: translateY(14px); }
+html.motion [data-reveal].revealed {
+  opacity: 1; transform: none;
+  transition: opacity var(--t-enter) var(--ease), transform var(--t-enter) var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* ---------------------------------------------------------- buttons */
+.btn { transition: background-color var(--t-micro) ease, border-color var(--t-micro) ease, box-shadow var(--t-micro) ease, color var(--t-micro) ease, transform 150ms var(--ease); }
+.btn:active:not([disabled]) { transform: scale(.97); }
+.tab { transition: background-color var(--t-micro) ease, color var(--t-micro) ease, box-shadow var(--t-micro) ease; }
+.nav-link { transition: background-color var(--t-micro) ease, color var(--t-micro) ease; }
+.nav-link svg { transition: color var(--t-micro) ease; }
+.chip button, .tip { transition: background-color var(--t-micro) ease, color var(--t-micro) ease; }
+.input, .select { transition: border-color var(--t-micro) ease, box-shadow var(--t-micro) ease; }
+table.data tbody td { transition: background-color 150ms ease; }
+table.data th.sortable { transition: color 150ms ease; }
+
+/* theme toggle icon turns in when it swaps */
+@keyframes cb-spin-in { from { opacity: 0; transform: rotate(-90deg) scale(.6); } to { opacity: 1; transform: none; } }
+html.motion [data-theme-toggle] svg { animation: cb-spin-in 240ms var(--ease) both; }
+
+/* ---------------------------------------------------------- card hover (existing shadow token, small lift) */
+.kpi, .insight, .lb-card, .dl { transition: transform 220ms var(--ease), box-shadow 220ms var(--ease); }
+@media (hover: hover) {
+  .kpi:hover, .insight:hover, .lb-card:hover, .dl:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+}
+
+/* ---------------------------------------------------------- bars & meters grow in */
+@keyframes cb-grow { from { transform: scaleX(0); } to { transform: none; } }
+html.motion .kpi__bar span, html.motion .meter__fill { transform-origin: left center; animation: cb-grow 800ms var(--ease) 150ms both; }
+
+/* ---------------------------------------------------------- table rows (page, sort, search, filter) */
+html.motion tbody.rows-in > tr { animation: cb-fade 300ms ease both; animation-delay: calc(var(--i, 0) * 18ms); }
+
+/* ---------------------------------------------------------- sidebar collapse / expand */
+.sidebar { transition: width 260ms var(--ease), transform 300ms var(--ease); }
+.main { transition: margin-left 260ms var(--ease); }
+html.motion body.sidebar-anim:not(.sidebar-collapsed) .brand-text,
+html.motion body.sidebar-anim:not(.sidebar-collapsed) .nav-section,
+html.motion body.sidebar-anim:not(.sidebar-collapsed) .nav-link span,
+html.motion body.sidebar-anim:not(.sidebar-collapsed) .sidebar__foot { animation: cb-fade 220ms ease 90ms both; }
+
+/* mobile drawer backdrop fades in */
+html.motion body.nav-open .overlay { animation: cb-fade 240ms ease both; }
+
+/* ---------------------------------------------------------- filter panel & chips */
+html.motion .filterbar.open { animation: cb-drop 220ms var(--ease) both; }
+html.motion .filter-chips:not([hidden]) .chip { animation: cb-fade 200ms ease both; }
+
+/* ---------------------------------------------------------- SQL accordion */
+html.motion .q-card.open .q-body { animation: cb-drop 240ms var(--ease) both; }
+.q-head .chev { transition: transform 240ms var(--ease); }
+
+/* ---------------------------------------------------------- modal (open and close) */
+.modal-backdrop { display: flex; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 220ms ease, visibility 0s linear 220ms; }
+.modal-backdrop.open { visibility: visible; opacity: 1; pointer-events: auto; transition: opacity 220ms ease, visibility 0s; }
+.modal-backdrop .modal { transform: translateY(8px) scale(.98); transition: transform 260ms var(--ease); }
+.modal-backdrop.open .modal { transform: none; }
+
+/* ---------------------------------------------------------- toasts */
+.toast { animation: toast-in 240ms var(--ease) both; }
+.toast.leaving { opacity: 0; transform: translateY(6px); transition: opacity 220ms ease, transform 220ms ease; }
+
+/* ---------------------------------------------------------- light / dark switch: smooth color cross-fade */
+html.theme-switching, html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+  transition: background-color 280ms ease, border-color 280ms ease, color 280ms ease, fill 280ms ease, box-shadow 280ms ease !important;
+}
+
+/* ---------------------------------------------------------- reduced motion & screenshots */
+@media (prefers-reduced-motion: reduce) {
+  html [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .modal-backdrop, .modal-backdrop .modal { transition: none !important; }
+}
+@media print {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}

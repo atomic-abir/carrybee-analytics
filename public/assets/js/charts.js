@@ -25,7 +25,8 @@
     C.defaults.color = p.text2;
     C.defaults.borderColor = p.grid;
     C.defaults.maintainAspectRatio = false;
-    C.defaults.animation.duration = window.CB_SCREENSHOT ? 0 : 450;
+    C.defaults.animation.duration = window.CB_SCREENSHOT ? 0 : 750;
+    C.defaults.animation.easing = "easeOutQuart";
     C.defaults.plugins.legend.labels.usePointStyle = true;
     C.defaults.plugins.legend.labels.pointStyle = "rectRounded";
     C.defaults.plugins.legend.labels.boxWidth = 10;
@@ -56,24 +57,57 @@
     C.defaults.scale.ticks.color = p.text2;
   }
 
+  function build(entry) {
+    applyDefaults();
+    const cfg = entry.factory(palette());
+    entry.chart = new window.Chart(entry.canvas, cfg);
+    entry.type = cfg.type;
+    entry.inlinePlugins = !!cfg.plugins;
+    return entry.chart;
+  }
+
+  /** Update an existing chart in place so filter and theme changes transition smoothly
+      instead of redrawing from zero. Returns false when a full rebuild is needed. */
+  function morph(entry) {
+    if (!entry.chart || entry.inlinePlugins) return false;
+    applyDefaults();
+    const cfg = entry.factory(palette());
+    if (cfg.type !== entry.type || cfg.plugins) return false;
+    try {
+      entry.chart.data = cfg.data;
+      entry.chart.options = cfg.options || {};
+      entry.chart.update();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function create(canvasOrId, factory) {
     const canvas = typeof canvasOrId === "string" ? document.getElementById(canvasOrId) : canvasOrId;
     if (!canvas) return null;
     const key = canvas.id || canvas;
     const prev = registry.get(key);
-    if (prev) prev.chart.destroy();
-    applyDefaults();
-    const chart = new window.Chart(canvas, factory(palette()));
-    registry.set(key, { chart, factory, canvas });
-    return chart;
+    if (prev && prev.canvas === canvas && prev.chart) {
+      prev.factory = factory;
+      if (morph(prev)) return prev.chart;
+      prev.chart.destroy();
+      return build(prev);
+    }
+    if (prev?.chart) prev.chart.destroy();
+    const entry = { factory, canvas, chart: null };
+    registry.set(key, entry);
+    // charts below the fold are built (and so animate) when they scroll into view
+    const go = () => { if (registry.get(key) === entry && !entry.chart && document.body.contains(canvas)) build(entry); };
+    if (window.CBMotion) window.CBMotion.whenVisible(canvas, go); else go();
+    return entry.chart;
   }
 
   function rebuildAll() {
-    applyDefaults();
     registry.forEach((entry, key) => {
-      if (!document.body.contains(entry.canvas)) { entry.chart.destroy(); registry.delete(key); return; }
-      entry.chart.destroy();
-      entry.chart = new window.Chart(entry.canvas, entry.factory(palette()));
+      if (!document.body.contains(entry.canvas)) { entry.chart?.destroy(); registry.delete(key); return; }
+      if (!entry.chart) return; // not built yet; it will pick up the current theme when it is
+      if (!morph(entry)) { entry.chart.destroy(); build(entry); }
     });
   }
   window.addEventListener("cb:themechange", rebuildAll);

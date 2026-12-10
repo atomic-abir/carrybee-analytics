@@ -126,6 +126,15 @@ Follow `looker_studio/LOOKER_STUDIO_GUIDE.md`. It covers:
 
 After publishing, set `LOOKER_STUDIO_URL` and regenerate the PDF.
 
+## Animations
+
+`public/assets/css/motion.css` and `public/assets/js/motion.js` add motion without changing the design. They use plain CSS and JavaScript, with no libraries.
+
+- **Entrances:** pages fade in, sections rise in turn, KPI cards stagger in, and sections further down reveal as you scroll.
+- **Numbers and charts:** KPI numbers count up, and charts animate in when they come into view. Filter or theme changes update charts and KPIs in place.
+- **Interactions:** buttons press, cards lift slightly on hover, the sidebar collapses smoothly, modals and toasts fade, and light/dark mode cross-fades.
+- **Accessibility:** `prefers-reduced-motion` turns all of it off. Nothing is hidden if JavaScript fails, and finished animations are released so pages render exactly as before.
+
 ## Verification status
 
 - `scripts/validate_results.py`: **22/22** SQL answers match an independent pandas computation from the raw Excel files.
@@ -137,6 +146,11 @@ After publishing, set `LOOKER_STUDIO_URL` and regenerate the PDF.
   - mobile drawer works
   - 65 links checked, none broken
   - no JavaScript errors
+- `scripts/motion_check.py`: **32/32** checks on the animation layer and logo, run with animations on:
+  - every page in light and dark, with no JavaScript errors
+  - KPI counters end on exactly the rendered values
+  - nothing is left hidden after scrolling, every chart is built, and nothing keeps animating once a page is idle
+  - theme switch, filter updates, sidebar collapse, modal, mobile drawer and reduced-motion mode
 - Screenshots: all 11 pages captured in light and dark at 1440 px, and at 1920, 1024, 768 and 390 px, with no console errors and no horizontal overflow.
 
 ## Limitations
@@ -144,4 +158,4 @@ After publishing, set `LOOKER_STUDIO_URL` and regenerate the PDF.
 - The data covers about seven historical weeks of closed orders. There is no live feed and no earlier period to compare against.
 - There are no return or loss reason codes. Explanations in the insights are labelled as hypotheses.
 - Order logs record each City Change once per order. The SQL still handles repeated events, which is tested.
-- The "CB" mark is an original text design, not CarryBee's logo.
+- The logo image was supplied by the project author. This is an independent assessment project, not an official CarryBee product.

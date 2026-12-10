@@ -27,6 +27,10 @@ def ok(name, cond, detail=""):
 
 def ready(page):
     page.wait_for_selector("body[data-ready='1']", timeout=15000)
+    for _ in range(60):  # KPI count-up animation finishes on the exact value
+        if page.locator("[data-counting]").count() == 0:
+            break
+        page.wait_for_timeout(100)
 
 
 def main() -> int:

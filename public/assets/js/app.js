@@ -57,7 +57,7 @@
     el.innerHTML = `${icon(type === "error" ? "alert-circle" : type === "success" ? "check-circle-2" : "info")}<span>${esc(message)}</span>`;
     box.appendChild(el);
     refreshIcons();
-    setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity .3s"; setTimeout(() => el.remove(), 300); }, 2800);
+    setTimeout(() => { el.classList.add("leaving"); setTimeout(() => el.remove(), 260); }, 2800);
   }
 
   function modal(title, bodyHtml) {
@@ -204,6 +204,7 @@
       win.forEach((p, i) => { if (i && p - win[i - 1] > 1) html += `<span class="muted">…</span>`; html += btn(p, p, false, p === st.page); });
       html += btn(st.page + 1, "next", st.page === pages);
       pager.innerHTML = pages > 1 ? html : "";
+      window.CBMotion?.rows(tbody);
       pager.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => { st.page = +b.dataset.p; refresh(); }));
       refreshIcons();
     }
@@ -250,7 +251,7 @@
       <div class="shell">
         <aside class="sidebar" aria-label="Primary navigation">
           <div class="sidebar__brand">
-            <span class="brand-mark" aria-hidden="true">CB</span>
+            <img class="brand-mark brand-logo" src="assets/images/logo.png" alt="" width="34" height="34" aria-hidden="true">
             <span class="brand-text"><strong>CarryBee Express</strong><span>Operations Intelligence</span></span>
           </div>
           <nav class="sidebar__nav">
@@ -302,6 +303,7 @@
     window.CB_SCREENSHOT = new URLSearchParams(location.search).has("screenshot");
     buildShell(def);
     refreshIcons();
+    window.CBMotion?.init();
     window.CBApi.get("metadata").then((m) => {
       const d = m.data;
       $("#sidebar-range").textContent = `${d.closure_date_range[0]} → ${d.closure_date_range[1]}`;
