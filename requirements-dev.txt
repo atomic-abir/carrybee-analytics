@@ -1,0 +1,8 @@
+-r requirements.txt
+pandas
+openpyxl
+reportlab
+pillow
+pytest
+playwright
+pymupdf

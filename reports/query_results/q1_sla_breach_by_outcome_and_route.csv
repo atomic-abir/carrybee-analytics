@@ -1,0 +1,7 @@
+﻿order_status,route_type,orders,sla_breached
+Delivery,Outside City (48h),264,91
+Delivery,Same City (24h),209,77
+Lost,Outside City (48h),27,14
+Lost,Same City (24h),12,4
+Return,Outside City (48h),104,57
+Return,Same City (24h),84,39

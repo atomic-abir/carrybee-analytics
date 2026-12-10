@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>City Change Analysis · CarryBee Operations Intelligence</title>
+  <meta name="description" content="Analysis of mid-route delivery city changes at CarryBee Express and their effect on returns and SLA.">
+  <script>(function(){try{var t=localStorage.getItem("cb-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div id="page-root">
+  <div class="page-intro">
+    <div><h2>City Change analysis</h2><p>A City Change is an order_logs event (status <b>Hold</b>) reading “City Change processed. Delivery City: A → B. Reason: R”. Each order is counted once. SLA uses the final (changed) delivery city.</p></div>
+  </div>
+
+  <section class="grid kpi-grid kpi-grid--6" id="kpis" data-load-target></section>
+
+  <section class="grid g-2">
+    <div class="card">
+      <div class="card__head"><div><h3>City Change vs other orders</h3><p>Rates for orders with and without a City Change in scope</p></div></div>
+      <div class="card__body"><div class="chart-box"><canvas id="c-compare"></canvas></div><p class="chart-caption" id="compare-note"></p></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Reasons and final outcome</h3><p>City Change orders per reason, split by final status</p></div></div>
+      <div class="card__body"><div class="chart-box"><canvas id="c-reasons"></canvas></div></div>
+    </div>
+  </section>
+
+  <section class="grid g-3">
+    <div class="card">
+      <div class="card__head"><div><h3>Final status mix</h3><p>City Change orders only</p></div></div>
+      <div class="card__body"><div class="chart-box chart-box--sm"><canvas id="c-status"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Most common re-routes</h3><p>Original → new delivery city</p></div></div>
+      <div class="card__body card__body--flush" id="flows" data-load-target></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Q6 official summary</h3><p>Full dataset · unaffected by filters</p></div>
+        <div class="card__tools"><a class="btn btn--sm" href="sql-assessment.html#q6">View SQL</a></div></div>
+      <div class="card__body" id="q6-summary" data-load-target></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Insights</h3><p>Observed facts from the data in scope; differences are associations, not proven causes</p></div></div>
+    <div class="card__body" id="insights" data-load-target></div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>City Change cases</h3><p>Q6 fields (order_id, city_change_reason, final_status, aging_hours, sla_breached) plus routing context. Click a row for the timeline.</p></div></div>
+    <div class="card__body card__body--flush" id="cc-table" data-load-target></div>
+  </section>
+</div>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/filters.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/city-changes.js"></script>
+</body>
+</html>

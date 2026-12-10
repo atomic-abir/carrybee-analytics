@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>City Performance · CarryBee Operations Intelligence</title>
+  <meta name="description" content="City-level delivery performance for CarryBee Express: success, returns, SLA and origin-destination flows.">
+  <script>(function(){try{var t=localStorage.getItem("cb-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div id="page-root">
+  <div class="page-intro">
+    <div><h2>City performance</h2><p>Delivery and pickup cities are the city-level analysis dimensions. Rankings exclude cities with fewer than 20 orders in scope to avoid small-sample artefacts.</p></div>
+    <label class="field" style="min-width:220px">City detail
+      <select class="select" id="city-select"><option value="">Select a delivery city…</option></select></label>
+  </div>
+
+  <section class="grid kpi-grid kpi-grid--4" id="kpis" data-load-target></section>
+
+  <section class="card" id="city-detail" hidden></section>
+
+  <section class="grid g-2">
+    <div class="card">
+      <div class="card__head"><div><h3>Orders by delivery city</h3><p>Final outcome mix per destination city</p></div></div>
+      <div class="card__body"><div class="chart-box chart-box--lg"><canvas id="c-orders"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Return ratio by delivery city</h3><p>Returned ÷ orders, sorted high to low</p></div></div>
+      <div class="card__body"><div class="chart-box chart-box--lg"><canvas id="c-return"></canvas></div></div>
+    </div>
+  </section>
+
+  <section class="grid g-2">
+    <div class="card">
+      <div class="card__head"><div><h3>SLA breaches by delivery city</h3><p>Count of breached orders (24h same city / 48h outside)</p></div></div>
+      <div class="card__body"><div class="chart-box chart-box--lg"><canvas id="c-breach"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Average aging hours by delivery city</h3><p>Mean hours from pickup to closure</p></div></div>
+      <div class="card__body"><div class="chart-box chart-box--lg"><canvas id="c-aging"></canvas></div></div>
+    </div>
+  </section>
+
+  <section class="grid g-2-1">
+    <div class="card">
+      <div class="card__head"><div><h3>Pickup city performance</h3><p>Success rate of orders by origin city</p></div></div>
+      <div class="card__body"><div class="chart-box"><canvas id="c-pickup"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Top &amp; bottom delivery cities</h3><p>By delivery success rate</p></div></div>
+      <div class="card__body" id="topbottom" data-load-target></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Same city vs outside city</h3><p>Performance by route type</p></div></div>
+    <div class="card__body card__body--flush" id="route-table" data-load-target></div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Origin → destination matrix</h3><p>Rows are pickup cities, columns are delivery cities. Hover a cell for details.</p></div>
+      <div class="card__tools"><div class="tabs" id="matrix-tabs"><button class="tab active" data-metric="orders">Orders</button><button class="tab" data-metric="success_rate">Success rate</button></div></div></div>
+    <div class="card__body"><div class="heatmap" id="matrix" data-load-target></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>City performance table</h3><p>Search, sort and export. Click a row to open the city detail.</p></div>
+      <div class="card__tools"><div class="tabs" id="dim-tabs"><button class="tab active" data-dim="delivery">Delivery city</button><button class="tab" data-dim="pickup">Pickup city</button></div></div></div>
+    <div class="card__body card__body--flush" id="city-table" data-load-target></div>
+  </section>
+</div>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/filters.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/cities.js"></script>
+</body>
+</html>

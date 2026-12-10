@@ -1,0 +1,2 @@
+﻿total_orders,delivered_orders,delivery_success_rate_pct,closure_days,daily_avg_return_ratio_pct,overall_return_ratio_pct,sla_breached_orders,sla_breach_rate_pct
+700,473,67.57,51,28.55,26.86,282,40.29

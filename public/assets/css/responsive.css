@@ -1,0 +1,57 @@
+/* Breakpoints tested at 1920 / 1440 / 1024 / 768 / 390 px */
+@media (max-width: 1560px) {
+  .kpi-grid--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 1280px) {
+  .g-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .er { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) {
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1024px) {
+  .sidebar { transform: translateX(-100%); width: 264px; box-shadow: var(--shadow-lg); }
+  body.nav-open .sidebar { transform: none; }
+  body.sidebar-collapsed .sidebar { width: 264px; }
+  body.sidebar-collapsed .brand-text, body.sidebar-collapsed .nav-section,
+  body.sidebar-collapsed .nav-link span, body.sidebar-collapsed .sidebar__foot { display: revert; }
+  body.sidebar-collapsed .nav-link { justify-content: flex-start; padding: 8px 12px; }
+  .main, body.sidebar-collapsed .main { margin-left: 0; }
+  .mobile-only { display: inline-flex; }
+  .desktop-only { display: none !important; }
+  .g-2, .g-2-1, .g-1-2 { grid-template-columns: minmax(0, 1fr); }
+  .span-2 { grid-column: auto; }
+}
+@media (max-width: 768px) {
+  .topbar { padding: 0 14px; gap: 8px; }
+  .content { padding: 16px 14px 32px; }
+  .filterbar { padding: 14px; }
+  .filter-chips { padding: 10px 14px 0; }
+  .g-3 { grid-template-columns: minmax(0, 1fr); }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi__value { font-size: 22px; }
+  .data-badge { display: none; }
+  .chart-box { height: 260px; }
+  .chart-box--lg, .chart-box--xl { height: 320px; }
+  .er { grid-template-columns: minmax(0, 1fr); }
+  .btn .btn-label { display: none; }
+}
+@media (max-width: 480px) {
+  .kpi { padding: 12px; }
+  .kpi__icon { width: 28px; height: 28px; }
+  .kpi__value { font-size: 19px; }
+  .kpi__sub { font-size: 11px; }
+  .topbar h1 { font-size: 15px; }
+  .breadcrumb { display: none; }
+  .card__head { padding: 14px 14px 0; flex-wrap: wrap; }
+  .card__body { padding: 12px 14px 14px; }
+  .table-tools { padding: 0 14px 12px; }
+  .table-foot { padding: 10px 14px; }
+  .toasts { left: 14px; right: 14px; }
+  .toast { max-width: none; }
+  .dl-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

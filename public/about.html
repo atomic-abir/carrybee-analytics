@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Project · CarryBee Operations Intelligence</title>
+  <meta name="description" content="About the CarryBee Express Operations Intelligence dashboard: scope, architecture, methodology and deliverables.">
+  <script>(function(){try{var t=localStorage.getItem("cb-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div id="page-root">
+  <div class="page-intro">
+    <div><h2>About this project</h2><p>An operations intelligence dashboard built for the CarryBee Express Ltd. Data Analyst Technical Assessment. The case is fictitious; all analysis uses only the four provided datasets.</p></div>
+  </div>
+
+  <section class="grid g-2">
+    <div class="card">
+      <div class="card__head"><div><h3>Scope</h3></div></div>
+      <div class="card__body prose">
+        <p><b>Task 1 — SQL assessment:</b> six questions answered with executable SQLite queries; results are verified independently in pandas.</p>
+        <p><b>Task 2 — Dashboard:</b> this web application monitors city-level performance and operational excellence: total orders, delivery success rate, SLA breach count and rate, status mix, delivery-city performance and delivery man performance, plus customer, City Change and data-quality views.</p>
+        <p><b>Data nature:</b> 700 closed historical consignments (closure dates <span data-range>loading…</span>), 4,052 order log events, 48 delivery men and 180 customers. Nothing here is live operational data.</p>
+        <p><b>Official BI deliverable:</b> the assessment requests Power BI or Looker Studio for Task 2. Looker Studio-ready CSV files and a step-by-step build guide are included in the repository (<span class="mono">looker_studio/</span>). This web app is a complementary implementation, not a substitute for that requirement.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Architecture</h3></div></div>
+      <div class="card__body">
+        <div class="flow" style="flex-direction:column;align-items:stretch">
+          <div class="flow-step"><b>Offline pipeline (Python · pandas · openpyxl)</b>Excel → profiling → cleaning → SQLite (full + sanitized) → SQL execution → validation → report</div>
+          <div class="flow-step"><b>API (Flask on the Vercel Python runtime)</b>Read-only SQLite (immutable mode), parameterized queries, validated filters, predefined SQL only</div>
+          <div class="flow-step"><b>Frontend (HTML · CSS · vanilla JS)</b>Chart.js, Lucide icons, Inter font; light/dark themes; global filters; server-side pagination</div>
+        </div>
+        <h4 class="sub-h">API endpoints</h4>
+        <p class="mono small" style="line-height:1.8;margin:0">/api/health · /api/metadata · /api/filters · /api/overview · /api/cities · /api/cities/{city} · /api/sla · /api/delivery-men · /api/customers · /api/city-changes · /api/orders · /api/orders/{id} · /api/sql-assessment · /api/sql-assessment/{q1–q6} · /api/data-quality · /api/export</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid g-3">
+    <div class="card"><div class="card__head"><div><h3>Privacy</h3></div></div><div class="card__body prose"><p>The deployed database replaces customer names with “Customer &lt;id&gt;” and keeps only the city part of each address. No phone numbers or contact details exist in the data or are exposed. Delivery man names are synthetic codes in the source data and are required outputs of Q4 and Q5.</p></div></div>
+    <div class="card"><div class="card__head"><div><h3>Security</h3></div></div><div class="card__body prose"><p>The API is read-only: the database opens in immutable read-only mode, every filter is validated against the actual data domain and passed as a bound parameter, sort columns are whitelisted, and no endpoint accepts free-form SQL. Dynamic text is HTML-escaped before rendering.</p></div></div>
+    <div class="card"><div class="card__head"><div><h3>Brand note</h3></div></div><div class="card__body prose"><p>The “CB” mark and yellow/charcoal palette are an original, text-based design created for this assessment. They are not CarryBee's official logo or brand assets.</p></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Methodology highlights</h3></div></div>
+    <div class="card__body prose" id="method" data-load-target></div>
+  </section>
+</div>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/filters.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/about.js"></script>
+</body>
+</html>

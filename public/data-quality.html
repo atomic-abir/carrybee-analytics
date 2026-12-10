@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Quality · CarryBee Operations Intelligence</title>
+  <meta name="description" content="Data quality, cleaning methodology, data dictionary and entity relationships for the CarryBee Express datasets.">
+  <script>(function(){try{var t=localStorage.getItem("cb-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div id="page-root">
+  <div class="page-intro">
+    <div><h2>Data quality &amp; methodology</h2><p>All statistics on this page are produced by the reproducible pipeline (<span class="mono">inspect_data.py → clean_data.py → build_database.py</span>) from the four original Excel files, which are never modified.</p></div>
+  </div>
+
+  <section class="grid kpi-grid kpi-grid--6" id="kpis" data-load-target></section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Dataset overview — before and after cleaning</h3><p>Rows, columns, missing values and duplicates per source table</p></div></div>
+    <div class="card__body card__body--flush" id="overview-table" data-load-target></div>
+  </section>
+
+  <section class="grid g-2">
+    <div class="card">
+      <div class="card__head"><div><h3>Keys &amp; referential integrity</h3><p>Primary-key uniqueness and foreign-key matches</p></div></div>
+      <div class="card__body card__body--flush" id="keys-table" data-load-target></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Timestamp validation</h3><p>Ranges and cross-checks between orders and order_logs</p></div></div>
+      <div class="card__body card__body--flush" id="ts-table" data-load-target></div>
+    </div>
+  </section>
+
+  <section class="grid g-2">
+    <div class="card">
+      <div class="card__head"><div><h3>Categorical domains</h3><p>Actual values observed in the data</p></div></div>
+      <div class="card__body" id="domains" data-load-target></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>City Change event checks</h3><p>Parsing of order_logs descriptions</p></div></div>
+      <div class="card__body" id="cc-checks" data-load-target></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Entity relationship diagram</h3><p>Derived from the actual columns and verified key relationships</p></div></div>
+    <div class="card__body">
+      <div class="er">
+        <div class="er-table"><h4>customers <span>180</span></h4><ul><li>id <b>PK</b></li><li>name <em>TEXT · redacted</em></li><li>address <em>"area, zone, city"</em></li></ul></div>
+        <div class="er-table"><h4>orders <span>700</span></h4><ul><li>order_id <b>PK</b></li><li>customer_id <b class="fk">FK</b></li><li>delivery_man_id <b class="fk">FK</b></li><li>order_status <em>TEXT</em></li><li>pickup_city <em>TEXT</em></li><li>delivery_city <em>TEXT</em></li><li>order_pickup_date <em>DATETIME</em></li><li>order_delivery_date <em>DATETIME</em></li></ul></div>
+        <div class="er-table"><h4>order_logs <span>4,052</span></h4><ul><li>id <b>PK</b></li><li>order_id <b class="fk">FK</b></li><li>current_status <em>TEXT</em></li><li>description <em>TEXT</em></li><li>city <em>TEXT</em></li><li>log_creation_time <em>DATETIME</em></li><li>log_update_time <em>DATETIME</em></li></ul></div>
+        <div class="er-table"><h4>delivery_men <span>48</span></h4><ul><li>id <b>PK</b></li><li>name <em>TEXT</em></li><li>working_area <em>TEXT</em></li><li>joining_date <em>DATETIME</em></li></ul></div>
+      </div>
+      <div class="er-rel">
+        <b>Relationships:</b> customers.id 1 ─── * orders.customer_id &nbsp;·&nbsp; delivery_men.id 1 ─── * orders.delivery_man_id &nbsp;·&nbsp; orders.order_id 1 ─── * order_logs.order_id (4–8 events per order).
+        <br><b>Analytical views:</b> <span class="mono">v_orders</span> (one row per order with aging, SLA, route type, registered city, City Change flag), <span class="mono">v_city_changes</span> (one row per City Change order), <span class="mono">v_delivery_man_performance</span>. Aggregating logs to one row per order before joining prevents double counting.
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Data processing workflow</h3><p>Run locally before deployment; the serverless API only reads the sanitized database</p></div></div>
+    <div class="card__body"><div class="flow">
+      <div class="flow-step"><b>1 · Raw Excel</b>4 files, read-only</div><span class="flow-arrow">→</span>
+      <div class="flow-step"><b>2 · inspect_data.py</b>profile, keys, domains</div><span class="flow-arrow">→</span>
+      <div class="flow-step"><b>3 · clean_data.py</b>trim, normalise, validate</div><span class="flow-arrow">→</span>
+      <div class="flow-step"><b>4 · build_database.py</b>SQLite + views, sanitized copy</div><span class="flow-arrow">→</span>
+      <div class="flow-step"><b>5 · run_analysis.py</b>execute Q1–Q6, export results</div><span class="flow-arrow">→</span>
+      <div class="flow-step"><b>6 · validate_results.py</b>independent pandas check</div><span class="flow-arrow">→</span>
+      <div class="flow-step"><b>7 · Flask API + dashboard</b>read-only, Vercel</div>
+    </div></div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Cleaning log</h3><p>Every rule is applied on every run; counts show what each rule changed</p></div></div>
+    <div class="card__body" id="cleaning" data-load-target></div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Data dictionary</h3><p>Source columns and derived fields</p></div></div>
+    <div class="card__body card__body--flush" id="dict" data-load-target></div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Metric definitions</h3></div></div>
+    <div class="card__body card__body--flush" id="metrics" data-load-target></div>
+  </section>
+
+  <section class="grid g-2">
+    <div class="card"><div class="card__head"><div><h3>Assumptions</h3></div></div><div class="card__body prose" id="assumptions" data-load-target></div></div>
+    <div class="card"><div class="card__head"><div><h3>Limitations</h3></div></div><div class="card__body prose" id="limitations" data-load-target></div></div>
+  </section>
+</div>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/filters.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/data-quality.js"></script>
+</body>
+</html>

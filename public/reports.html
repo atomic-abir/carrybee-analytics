@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reports & Downloads · CarryBee Operations Intelligence</title>
+  <meta name="description" content="Download the CarryBee Express assessment report, SQL queries, query results and performance reports.">
+  <script>(function(){try{var t=localStorage.getItem("cb-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div id="page-root">
+  <div class="page-intro">
+    <div><h2>Reports &amp; downloads</h2><p>Static files are generated from the database by the pipeline (<span class="mono">scripts/run_analysis.py</span> and <span class="mono">scripts/generate_report.py</span>). Live exports respect the current dashboard filters.</p></div>
+  </div>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Assessment deliverables</h3><p>Generated files bundled with the site</p></div></div>
+    <div class="card__body"><div class="dl-grid" id="static-dl" data-load-target></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Live exports (current filters)</h3><p id="live-sub">CSV generated on request from the API</p></div></div>
+    <div class="card__body"><div class="dl-grid" id="live-dl" data-load-target></div></div>
+  </section>
+
+  <section class="card">
+    <div class="card__head"><div><h3>Print-friendly views</h3><p>Every page has a print button in the top bar; navigation and controls are hidden in print.</p></div></div>
+    <div class="card__body"><div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn" href="index.html">Executive Overview</a><a class="btn" href="cities.html">City Performance</a><a class="btn" href="sla.html">SLA Analytics</a>
+      <a class="btn" href="delivery-men.html">Delivery Men</a><a class="btn" href="sql-assessment.html">SQL Assessment</a>
+      <button class="btn btn--primary" type="button" data-print-page><i data-lucide="printer"></i>Print this page</button></div></div>
+  </section>
+</div>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/filters.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/reports.js"></script>
+</body>
+</html>

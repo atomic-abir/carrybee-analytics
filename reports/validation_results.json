@@ -1,0 +1,684 @@
+[
+  {
+    "check": "delivery success rate %",
+    "sql": 67.57,
+    "pandas": 67.57,
+    "pass": true
+  },
+  {
+    "check": "daily average return ratio %",
+    "sql": 28.55,
+    "pandas": 28.55,
+    "pass": true
+  },
+  {
+    "check": "closure days",
+    "sql": 51,
+    "pandas": 51,
+    "pass": true
+  },
+  {
+    "check": "overall return ratio %",
+    "sql": 26.86,
+    "pandas": 26.86,
+    "pass": true
+  },
+  {
+    "check": "SLA breached orders",
+    "sql": 282,
+    "pandas": 282,
+    "pass": true
+  },
+  {
+    "check": "orders exactly on SLA threshold (boundary safety)",
+    "sql": 0,
+    "pandas": 0,
+    "pass": true
+  },
+  {
+    "check": "boundary rule: 24.0h same-city is compliant",
+    "sql": false,
+    "pandas": false,
+    "pass": true
+  },
+  {
+    "check": "window start",
+    "sql": "2026-04-15",
+    "pandas": "2026-04-15",
+    "pass": true
+  },
+  {
+    "check": "window end",
+    "sql": "2026-04-21",
+    "pandas": "2026-04-21",
+    "pass": true
+  },
+  {
+    "check": "customers with >1 delivery in window",
+    "sql": 22,
+    "pandas": 22,
+    "pass": true
+  },
+  {
+    "check": "customer list matches",
+    "sql": [
+      1002,
+      1010,
+      1011,
+      1027,
+      1030,
+      1039,
+      1044,
+      1056,
+      1060,
+      1066,
+      1087,
+      1089,
+      1095,
+      1098,
+      1110,
+      1131,
+      1144,
+      1150,
+      1159,
+      1166,
+      1175,
+      1178
+    ],
+    "pandas": [
+      1002,
+      1010,
+      1011,
+      1027,
+      1030,
+      1039,
+      1044,
+      1056,
+      1060,
+      1066,
+      1087,
+      1089,
+      1095,
+      1098,
+      1110,
+      1131,
+      1144,
+      1150,
+      1159,
+      1166,
+      1175,
+      1178
+    ],
+    "pass": true
+  },
+  {
+    "check": "mismatched customers",
+    "sql": 66,
+    "pandas": 66,
+    "pass": true
+  },
+  {
+    "check": "mismatch detail rows",
+    "sql": 112,
+    "pandas": 112,
+    "pass": true
+  },
+  {
+    "check": "top-3 per city (city, id, delivered) identical",
+    "sql": [
+      [
+        "Barishal",
+        541,
+        8
+      ],
+      [
+        "Barishal",
+        542,
+        7
+      ],
+      [
+        "Barishal",
+        543,
+        5
+      ],
+      [
+        "Bogura",
+        545,
+        12
+      ],
+      [
+        "Bogura",
+        547,
+        5
+      ],
+      [
+        "Bogura",
+        546,
+        4
+      ],
+      [
+        "Chattogram",
+        514,
+        16
+      ],
+      [
+        "Chattogram",
+        513,
+        10
+      ],
+      [
+        "Chattogram",
+        515,
+        5
+      ],
+      [
+        "Cumilla",
+        518,
+        14
+      ],
+      [
+        "Cumilla",
+        517,
+        12
+      ],
+      [
+        "Cumilla",
+        520,
+        8
+      ],
+      [
+        "Dhaka",
+        502,
+        27
+      ],
+      [
+        "Dhaka",
+        501,
+        22
+      ],
+      [
+        "Dhaka",
+        504,
+        17
+      ],
+      [
+        "Feni",
+        522,
+        6
+      ],
+      [
+        "Feni",
+        521,
+        4
+      ],
+      [
+        "Feni",
+        523,
+        4
+      ],
+      [
+        "Gazipur",
+        505,
+        16
+      ],
+      [
+        "Gazipur",
+        506,
+        5
+      ],
+      [
+        "Gazipur",
+        507,
+        3
+      ],
+      [
+        "Khulna",
+        538,
+        11
+      ],
+      [
+        "Khulna",
+        540,
+        9
+      ],
+      [
+        "Khulna",
+        537,
+        8
+      ],
+      [
+        "Mymensingh",
+        525,
+        18
+      ],
+      [
+        "Mymensingh",
+        526,
+        11
+      ],
+      [
+        "Mymensingh",
+        527,
+        6
+      ],
+      [
+        "Narayanganj",
+        509,
+        11
+      ],
+      [
+        "Narayanganj",
+        511,
+        6
+      ],
+      [
+        "Narayanganj",
+        510,
+        6
+      ],
+      [
+        "Rajshahi",
+        533,
+        16
+      ],
+      [
+        "Rajshahi",
+        534,
+        10
+      ],
+      [
+        "Rajshahi",
+        535,
+        8
+      ],
+      [
+        "Sylhet",
+        529,
+        41
+      ],
+      [
+        "Sylhet",
+        530,
+        24
+      ],
+      [
+        "Sylhet",
+        532,
+        16
+      ]
+    ],
+    "pandas": [
+      [
+        "Barishal",
+        541,
+        8
+      ],
+      [
+        "Barishal",
+        542,
+        7
+      ],
+      [
+        "Barishal",
+        543,
+        5
+      ],
+      [
+        "Bogura",
+        545,
+        12
+      ],
+      [
+        "Bogura",
+        547,
+        5
+      ],
+      [
+        "Bogura",
+        546,
+        4
+      ],
+      [
+        "Chattogram",
+        514,
+        16
+      ],
+      [
+        "Chattogram",
+        513,
+        10
+      ],
+      [
+        "Chattogram",
+        515,
+        5
+      ],
+      [
+        "Cumilla",
+        518,
+        14
+      ],
+      [
+        "Cumilla",
+        517,
+        12
+      ],
+      [
+        "Cumilla",
+        520,
+        8
+      ],
+      [
+        "Dhaka",
+        502,
+        27
+      ],
+      [
+        "Dhaka",
+        501,
+        22
+      ],
+      [
+        "Dhaka",
+        504,
+        17
+      ],
+      [
+        "Feni",
+        522,
+        6
+      ],
+      [
+        "Feni",
+        521,
+        4
+      ],
+      [
+        "Feni",
+        523,
+        4
+      ],
+      [
+        "Gazipur",
+        505,
+        16
+      ],
+      [
+        "Gazipur",
+        506,
+        5
+      ],
+      [
+        "Gazipur",
+        507,
+        3
+      ],
+      [
+        "Khulna",
+        538,
+        11
+      ],
+      [
+        "Khulna",
+        540,
+        9
+      ],
+      [
+        "Khulna",
+        537,
+        8
+      ],
+      [
+        "Mymensingh",
+        525,
+        18
+      ],
+      [
+        "Mymensingh",
+        526,
+        11
+      ],
+      [
+        "Mymensingh",
+        527,
+        6
+      ],
+      [
+        "Narayanganj",
+        509,
+        11
+      ],
+      [
+        "Narayanganj",
+        511,
+        6
+      ],
+      [
+        "Narayanganj",
+        510,
+        6
+      ],
+      [
+        "Rajshahi",
+        533,
+        16
+      ],
+      [
+        "Rajshahi",
+        534,
+        10
+      ],
+      [
+        "Rajshahi",
+        535,
+        8
+      ],
+      [
+        "Sylhet",
+        529,
+        41
+      ],
+      [
+        "Sylhet",
+        530,
+        24
+      ],
+      [
+        "Sylhet",
+        532,
+        16
+      ]
+    ],
+    "pass": true
+  },
+  {
+    "check": "flagged delivery men",
+    "sql": 32,
+    "pandas": 32,
+    "pass": true
+  },
+  {
+    "check": "flagged ids identical",
+    "sql": [
+      501,
+      504,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511,
+      512,
+      513,
+      514,
+      515,
+      516,
+      520,
+      522,
+      524,
+      525,
+      526,
+      527,
+      528,
+      530,
+      531,
+      532,
+      534,
+      537,
+      538,
+      540,
+      542,
+      543,
+      544,
+      547,
+      548
+    ],
+    "pandas": [
+      501,
+      504,
+      506,
+      507,
+      508,
+      509,
+      510,
+      511,
+      512,
+      513,
+      514,
+      515,
+      516,
+      520,
+      522,
+      524,
+      525,
+      526,
+      527,
+      528,
+      530,
+      531,
+      532,
+      534,
+      537,
+      538,
+      540,
+      542,
+      543,
+      544,
+      547,
+      548
+    ],
+    "pass": true
+  },
+  {
+    "check": "tenure days identical",
+    "sql": {
+      "512": 95,
+      "524": 98,
+      "516": 93,
+      "507": 49,
+      "508": 84,
+      "531": 57,
+      "515": 76,
+      "527": 58,
+      "540": 96,
+      "528": 97,
+      "543": 52,
+      "547": 62,
+      "548": 67,
+      "504": 72,
+      "537": 129,
+      "506": 77,
+      "532": 68,
+      "530": 112,
+      "534": 92,
+      "520": 73,
+      "542": 87,
+      "525": 118,
+      "509": 115,
+      "538": 116,
+      "511": 55,
+      "522": 122,
+      "544": 100,
+      "513": 94,
+      "510": 87,
+      "514": 75,
+      "526": 121,
+      "501": 107
+    },
+    "pandas": {
+      "501": 107,
+      "504": 72,
+      "506": 77,
+      "507": 49,
+      "508": 84,
+      "509": 115,
+      "510": 87,
+      "511": 55,
+      "512": 95,
+      "513": 94,
+      "514": 75,
+      "515": 76,
+      "516": 93,
+      "520": 73,
+      "522": 122,
+      "524": 98,
+      "525": 118,
+      "526": 121,
+      "527": 58,
+      "528": 97,
+      "530": 112,
+      "531": 57,
+      "532": 68,
+      "534": 92,
+      "537": 129,
+      "538": 116,
+      "540": 96,
+      "542": 87,
+      "543": 52,
+      "544": 100,
+      "547": 62,
+      "548": 67
+    },
+    "pass": true
+  },
+  {
+    "check": "City Change orders (distinct)",
+    "sql": 111,
+    "pandas": 111,
+    "pass": true
+  },
+  {
+    "check": "main result has one row per order (no inflation)",
+    "sql": 111,
+    "pandas": 111,
+    "pass": true
+  },
+  {
+    "check": "returned City Change orders",
+    "sql": 26,
+    "pandas": 26,
+    "pass": true
+  },
+  {
+    "check": "City Change SLA breaches",
+    "sql": 67,
+    "pandas": 67,
+    "pass": true
+  },
+  {
+    "check": "reason distribution",
+    "sql": {
+      "Customer Provided wrong address": 48,
+      "Customer Requested Address Change": 36,
+      "border area": 17,
+      "unknown": 10
+    },
+    "pandas": {
+      "Customer Provided wrong address": 48,
+      "Customer Requested Address Change": 36,
+      "border area": 17,
+      "unknown": 10
+    },
+    "pass": true
+  }
+]

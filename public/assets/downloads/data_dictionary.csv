@@ -1,0 +1,31 @@
+﻿table,column,type,key,description
+orders,order_id,INTEGER,PK,"Unique consignment identifier (700 distinct values, 4000001–4000700)."
+orders,order_status,TEXT,,"Final outcome of the closed consignment: 'Delivery' (delivered), 'Return' (returned to merchant) or 'Lost'."
+orders,customer_id,INTEGER,FK → customers.id,Recipient customer.
+orders,delivery_man_id,INTEGER,FK → delivery_men.id,Delivery man assigned to the consignment.
+orders,pickup_city,TEXT,,City where the parcel was picked up (12 cities). City-level analysis dimension.
+orders,delivery_city,TEXT,,Final delivery city (after any City Change). City-level analysis dimension.
+orders,order_pickup_date,DATETIME,,Pickup timestamp; equals the 'Picked' log event time for every order.
+orders,order_delivery_date,DATETIME,,Closure timestamp; equals the terminal log event (Delivery/Return/Lost) time for every order.
+order_logs,id,INTEGER,PK,Log event identifier (ascending in event order).
+order_logs,order_id,INTEGER,FK → orders.order_id,Order the event belongs to (one order → many logs; 4–8 events per order).
+order_logs,current_status,TEXT,,"Event status: Created, Picked, In Transit, On the way to delivery, Hold, Delivery, Return, Lost."
+order_logs,description,TEXT,,Free-text event detail. City Change events read 'On hold - City Change processed. Delivery City: A -> B. Reason: R'.
+order_logs,city,TEXT,,City where the event was recorded.
+order_logs,log_creation_time,DATETIME,,Event timestamp.
+order_logs,log_update_time,DATETIME,,Last update time of the log row (always ≥ creation time).
+delivery_men,id,INTEGER,PK,Delivery man identifier (501–548).
+delivery_men,name,TEXT,,Delivery man name (synthetic code in the source data).
+delivery_men,working_area,TEXT,,Home working city (4 delivery men per city).
+delivery_men,joining_date,DATETIME,,Joining date; used for tenure in Q5.
+customers,id,INTEGER,PK,Customer identifier (1001–1180).
+customers,name,TEXT,,Customer name — redacted in the public database.
+customers,address,TEXT,,"Registered address 'area, zone, city'. Only the city is retained in the public database."
+v_orders,aging_hours,REAL,derived,(order_delivery_date − order_pickup_date) in hours.
+v_orders,route_type,TEXT,derived,"'Same City' if pickup_city = delivery_city, else 'Outside City'."
+v_orders,sla_hours,INTEGER,derived,"24 for Same City, 48 for Outside City."
+v_orders,sla_status,TEXT,derived,"'Breached' if aging_hours > sla_hours, 'Compliant' otherwise, 'Unknown' if a timestamp is missing."
+v_orders,closure_day,DATE,derived,DATE(order_delivery_date) — date dimension for trends and filters.
+v_orders,customer_registered_city,TEXT,derived,City token of the customer's registered address.
+v_orders,has_city_change,INTEGER,derived,1 if the order has a City Change log event.
+v_orders,city_change_reason,TEXT,derived,Reason parsed from the City Change log description.

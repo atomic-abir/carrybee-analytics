@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Executive Overview · CarryBee Operations Intelligence</title>
+  <meta name="description" content="CarryBee Express operations dashboard: delivery success, returns, SLA and city performance from historical consignment data.">
+  <script>(function(){try{var t=localStorage.getItem("cb-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div id="page-root">
+  <div class="notice"><i data-lucide="history"></i><span><b>Historical data.</b> All 700 orders are closed consignments (closure dates <span data-range>2026-03-02 → 2026-04-21</span>). Figures describe past performance, not live operations. Date filters use the closure date.</span></div>
+
+  <section class="grid kpi-grid" id="kpis" data-load-target></section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card__head"><div><h3>Key operational insights</h3><p>Generated from the data in the current filter scope</p></div></div>
+    <div class="card__body" id="insights" data-load-target></div>
+  </section>
+
+  <section class="grid g-2-1">
+    <div class="card">
+      <div class="card__head"><div><h3>Daily orders by closure date</h3><p>Orders closed per day, split by final outcome</p></div>
+        <div class="card__tools"><div class="tabs" role="tablist" id="trend-tabs"><button class="tab active" data-mode="stack">Outcome mix</button><button class="tab" data-mode="total">Total volume</button></div></div></div>
+      <div class="card__body"><div class="chart-box chart-box--lg"><canvas id="c-daily" aria-label="Daily orders by outcome"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Order status mix</h3><p>Click a segment to filter by status</p></div></div>
+      <div class="card__body"><div class="chart-box chart-box--lg"><canvas id="c-status" aria-label="Order status distribution"></canvas></div></div>
+    </div>
+  </section>
+
+  <section class="grid g-2">
+    <div class="card">
+      <div class="card__head"><div><h3>Delivered vs returned per day</h3><p>Daily counts by closure date</p></div></div>
+      <div class="card__body"><div class="chart-box"><canvas id="c-delret" aria-label="Delivered and returned orders per day"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Delivery success rate by delivery city</h3><p>Click a bar to open the city's detail view</p></div></div>
+      <div class="card__body"><div class="chart-box"><canvas id="c-city-success" aria-label="Success rate by delivery city"></canvas></div></div>
+    </div>
+  </section>
+
+  <section class="grid g-3">
+    <div class="card">
+      <div class="card__head"><div><h3>SLA compliance</h3><p>24h same city · 48h outside city</p></div></div>
+      <div class="card__body"><div class="chart-box chart-box--sm"><canvas id="c-sla" aria-label="SLA compliance distribution"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Same city vs outside city</h3><p>Success and SLA breach rate by route type</p></div></div>
+      <div class="card__body"><div class="chart-box chart-box--sm"><canvas id="c-route" aria-label="Same city versus outside city"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Top delivery men</h3><p>By delivered orders in scope</p></div>
+        <div class="card__tools"><a class="btn btn--sm" href="delivery-men.html">View all</a></div></div>
+      <div class="card__body"><ul class="rank-list" id="top-dm" data-load-target></ul></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card__head"><div><h3>Pickup vs delivery volume by city</h3><p>Orders originating in (pickup) and destined for (delivery) each city</p></div></div>
+    <div class="card__body"><div class="chart-box chart-box--lg"><canvas id="c-pickdel" aria-label="Pickup versus delivery volume by city"></canvas></div></div>
+  </section>
+</div>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/filters.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/overview.js"></script>
+</body>
+</html>

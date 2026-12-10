@@ -1,0 +1,158 @@
+{
+  "files": [
+    {
+      "file": "CarryBee_Assessment_Report.pdf",
+      "title": "Final assessment report (PDF)",
+      "description": "SQL, results, assumptions, screenshots, insights",
+      "kind": "pdf",
+      "size_kb": 6201
+    },
+    {
+      "file": "all_queries.sql",
+      "title": "All six SQL queries",
+      "description": "Single file, editable text, with comments",
+      "kind": "sql",
+      "size_kb": 19
+    },
+    {
+      "file": "q1_delivery_success_sla.sql",
+      "title": "Q1 SQL \u2014 Delivery Success Rate and SLA Breach",
+      "description": "Individual query file",
+      "kind": "sql",
+      "size_kb": 5
+    },
+    {
+      "file": "q2_repeat_customers.sql",
+      "title": "Q2 SQL \u2014 Multiple Deliveries to the Same Customer",
+      "description": "Individual query file",
+      "kind": "sql",
+      "size_kb": 2
+    },
+    {
+      "file": "q3_city_mismatch.sql",
+      "title": "Q3 SQL \u2014 Registered City vs. Delivery City Mismatch",
+      "description": "Individual query file",
+      "kind": "sql",
+      "size_kb": 3
+    },
+    {
+      "file": "q4_top_delivery_men.sql",
+      "title": "Q4 SQL \u2014 Top 3 Delivery Men per Delivery City",
+      "description": "Individual query file",
+      "kind": "sql",
+      "size_kb": 2
+    },
+    {
+      "file": "q5_tenure_return_ratio.sql",
+      "title": "Q5 SQL \u2014 Delivery Men with Tenure > 30 Days and Return Ratio > 20%",
+      "description": "Individual query file",
+      "kind": "sql",
+      "size_kb": 3
+    },
+    {
+      "file": "q6_city_change.sql",
+      "title": "Q6 SQL \u2014 City Change Cases from Order Logs",
+      "description": "Individual query file",
+      "kind": "sql",
+      "size_kb": 4
+    },
+    {
+      "file": "schema.sql",
+      "title": "Database schema & views",
+      "description": "Tables, indexes and analytical views",
+      "kind": "sql",
+      "size_kb": 9
+    },
+    {
+      "file": "sql_query_results.zip",
+      "title": "All SQL query results",
+      "description": "Every result set as CSV",
+      "kind": "zip",
+      "size_kb": 6
+    },
+    {
+      "file": "result_q1_main.csv",
+      "title": "Q1 main result",
+      "description": "CSV of the official answer",
+      "kind": "csv",
+      "size_kb": 1
+    },
+    {
+      "file": "result_q2_main.csv",
+      "title": "Q2 main result",
+      "description": "CSV of the official answer",
+      "kind": "csv",
+      "size_kb": 1
+    },
+    {
+      "file": "result_q3_main.csv",
+      "title": "Q3 main result",
+      "description": "CSV of the official answer",
+      "kind": "csv",
+      "size_kb": 1
+    },
+    {
+      "file": "result_q4_main.csv",
+      "title": "Q4 main result",
+      "description": "CSV of the official answer",
+      "kind": "csv",
+      "size_kb": 1
+    },
+    {
+      "file": "result_q5_main.csv",
+      "title": "Q5 main result",
+      "description": "CSV of the official answer",
+      "kind": "csv",
+      "size_kb": 1
+    },
+    {
+      "file": "result_q6_main.csv",
+      "title": "Q6 main result",
+      "description": "CSV of the official answer",
+      "kind": "csv",
+      "size_kb": 6
+    },
+    {
+      "file": "city_performance_report.csv",
+      "title": "City performance report",
+      "description": "Delivery-city KPIs",
+      "kind": "csv",
+      "size_kb": 1
+    },
+    {
+      "file": "pickup_city_performance_report.csv",
+      "title": "Pickup city performance report",
+      "description": "Pickup-city KPIs",
+      "kind": "csv",
+      "size_kb": 1
+    },
+    {
+      "file": "sla_performance_report.csv",
+      "title": "SLA performance report",
+      "description": "By route, by city, and every breached order",
+      "kind": "csv",
+      "size_kb": 22
+    },
+    {
+      "file": "delivery_personnel_report.csv",
+      "title": "Delivery personnel performance report",
+      "description": "All 48 delivery men",
+      "kind": "csv",
+      "size_kb": 3
+    },
+    {
+      "file": "data_dictionary.csv",
+      "title": "Data dictionary",
+      "description": "Source and derived columns",
+      "kind": "csv",
+      "size_kb": 3
+    },
+    {
+      "file": "methodology.md",
+      "title": "Methodology & assumptions",
+      "description": "Markdown; also the editable report source",
+      "kind": "md",
+      "size_kb": 9
+    }
+  ]
+}

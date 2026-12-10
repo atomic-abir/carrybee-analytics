@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer Analytics · CarryBee Operations Intelligence</title>
+  <meta name="description" content="Customer delivery behaviour for CarryBee Express: repeat deliveries and registered-city mismatches.">
+  <script>(function(){try{var t=localStorage.getItem("cb-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div id="page-root">
+  <div class="page-intro">
+    <div><h2>Customer analytics</h2><p>Customers are shown only by internal ID and registered city — names, phone numbers and full addresses are not published. The Q2 and Q3 panels show the official answers on the full dataset; the other figures follow the global filters.</p></div>
+  </div>
+
+  <section class="grid kpi-grid kpi-grid--6" id="kpis" data-load-target></section>
+
+  <section class="grid g-2">
+    <div class="card">
+      <div class="card__head"><div><h3>Q2 · Multiple deliveries in the last 7 days</h3><p id="q2-sub">Official answer</p></div>
+        <div class="card__tools"><a class="btn btn--sm" href="sql-assessment.html#q2">View SQL</a></div></div>
+      <div class="card__body" id="q2-answer" data-load-target></div>
+      <div class="card__body card__body--flush" id="q2-table"></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Q3 · Registered city vs delivery city</h3><p>Customers with ≥ 1 delivered order outside their registered city</p></div>
+        <div class="card__tools"><a class="btn btn--sm" href="sql-assessment.html#q3">View SQL</a></div></div>
+      <div class="card__body" id="q3-answer" data-load-target></div>
+      <div class="card__body card__body--flush" id="q3-table"></div>
+    </div>
+  </section>
+
+  <section class="grid g-2">
+    <div class="card">
+      <div class="card__head"><div><h3>Customers by registered city</h3><p>Registered customers and those with orders in scope</p></div></div>
+      <div class="card__body"><div class="chart-box chart-box--lg"><canvas id="c-reg"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Delivery frequency</h3><p>Customers by number of delivered orders in scope</p></div></div>
+      <div class="card__body"><div class="chart-box chart-box--lg"><canvas id="c-freq"></canvas></div></div>
+    </div>
+  </section>
+
+  <section class="grid g-2">
+    <div class="card">
+      <div class="card__head"><div><h3>City mismatch by registered city</h3><p>Share of active customers with a delivery outside their registered city</p></div></div>
+      <div class="card__body"><div class="chart-box chart-box--lg"><canvas id="c-mis"></canvas></div></div>
+    </div>
+    <div class="card">
+      <div class="card__head"><div><h3>Most frequent recipients</h3><p>Top 15 customers by delivered orders in scope</p></div></div>
+      <div class="card__body card__body--flush" id="top-table" data-load-target></div>
+    </div>
+  </section>
+</div>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/filters.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/customers.js"></script>
+</body>
+</html>

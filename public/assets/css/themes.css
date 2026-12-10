@@ -1,0 +1,119 @@
+/* =====================================================================
+   CarryBee Operations Intelligence — theme tokens
+   Brand identity: bee yellow + charcoal. Status colors are reserved for
+   outcomes (delivered / returned / lost) and SLA (compliant / breached).
+   ===================================================================== */
+:root {
+  color-scheme: light;
+  --brand-yellow: #F5B400;
+  --brand-yellow-soft: #FFF4CC;
+  --brand-charcoal: #1F2329;
+  --brand-purple: #4B0F70;
+
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --surface-3: #E9EEF5;
+  --text: #0F172A;
+  --text-2: #64748B;
+  --text-3: #94A3B8;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --sidebar-bg: #1F2329;
+  --sidebar-text: #C9CED6;
+  --sidebar-muted: #8A929E;
+  --sidebar-hover: #2A2F37;
+  --sidebar-active: #343A44;
+
+  --accent: #3B82F6;
+  --accent-soft: #DBEAFE;
+  --success: #10B981;
+  --success-soft: #D1FAE5;
+  --success-ink: #047857;
+  --warning: #F59E0B;
+  --warning-soft: #FEF3C7;
+  --warning-ink: #B45309;
+  --danger: #EF4444;
+  --danger-soft: #FEE2E2;
+  --danger-ink: #B91C1C;
+  --neutral: #94A3B8;
+
+  /* validated categorical order (dataviz reference palette, light steps) */
+  --series-1: #257DE0;
+  --series-2: #F47230;
+  --series-3: #00B894;
+  --series-4: #F2A600;
+  --series-5: #EE7FAC;
+  --series-6: #008A17;
+  --series-7: #6A4CE2;
+  --series-8: #EC4647;
+
+  --grid: #EEF2F6;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05);
+  --shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 1px 2px rgba(15, 23, 42, .04);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, .12);
+  --skeleton: linear-gradient(90deg, #EEF2F6 0%, #F7F9FB 50%, #EEF2F6 100%);
+  --code-bg: #0F172A;
+  --code-text: #E2E8F0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --brand-yellow: #F5B400;
+  --brand-yellow-soft: rgba(245, 180, 0, .14);
+
+  --bg: #0B1120;
+  --surface: #111827;
+  --surface-2: #172033;
+  --surface-3: #1E293B;
+  --text: #F8FAFC;
+  --text-2: #94A3B8;
+  --text-3: #64748B;
+  --border: #263244;
+  --border-strong: #33425A;
+
+  --sidebar-bg: #0E1524;
+  --sidebar-text: #C9D1DD;
+  --sidebar-muted: #7D8899;
+  --sidebar-hover: #182237;
+  --sidebar-active: #1F2B42;
+
+  --accent: #60A5FA;
+  --accent-soft: rgba(59, 130, 246, .16);
+  --success: #10B981;
+  --success-soft: rgba(16, 185, 129, .15);
+  --success-ink: #34D399;
+  --warning: #D28E05;
+  --warning-soft: rgba(245, 158, 11, .15);
+  --warning-ink: #FBBF24;
+  --danger: #EF4444;
+  --danger-soft: rgba(239, 68, 68, .15);
+  --danger-ink: #F87171;
+  --neutral: #64748B;
+
+  /* same hues stepped for the dark surface */
+  --series-1: #338CED;
+  --series-2: #E76624;
+  --series-3: #00A888;
+  --series-4: #D28E05;
+  --series-5: #E24D8B;
+  --series-6: #0AAC23;
+  --series-7: #9887EF;
+  --series-8: #EB6263;
+
+  --grid: #1C2738;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow: 0 1px 3px rgba(0, 0, 0, .35);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, .5);
+  --skeleton: linear-gradient(90deg, #172033 0%, #1E293B 50%, #172033 100%);
+  --code-bg: #0A0F1C;
+  --code-text: #E2E8F0;
+}
+
+html.theme-ready body,
+html.theme-ready .card,
+html.theme-ready .sidebar,
+html.theme-ready .topbar {
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL Assessment · CarryBee Operations Intelligence</title>
+  <meta name="description" content="Task 1 of the CarryBee Express data analyst assessment: six SQL questions with executable SQLite queries and verified results.">
+  <script>(function(){try{var t=localStorage.getItem("cb-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","light")}})();</script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<div id="page-root">
+  <div class="page-intro">
+    <div><h2>Task 1 — SQL assessment</h2><p>Each query below is executed live, read-only, against the bundled SQLite database. Official answers use the full documented scope and are <b>not</b> affected by dashboard filters. Queries are plain selectable text.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="expand-all"><i data-lucide="chevrons-down-up"></i>Expand all</button>
+      <a class="btn btn--primary" href="assets/downloads/all_queries.sql" download><i data-lucide="download"></i>Download all SQL</a>
+    </div>
+  </div>
+  <section class="card" style="margin-bottom:16px">
+    <div class="card__head"><div><h3>Answer summary</h3><p>Headline results of all six questions</p></div></div>
+    <div class="card__body card__body--flush" id="summary" data-load-target></div>
+  </section>
+  <div id="questions" data-load-target></div>
+</div>
+<script src="assets/vendor/chart.umd.min.js"></script>
+<script src="assets/vendor/lucide.min.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/filters.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/sql-assessment.js"></script>
+</body>
+</html>

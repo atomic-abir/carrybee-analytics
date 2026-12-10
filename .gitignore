@@ -1,0 +1,21 @@
+# environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.vercel/
+
+# private / raw data — never publish (contains customer names and addresses)
+data/raw/
+data/processed/
+data/carrybee.db
+data/*.db.tmp
+*.xlsx
+
+# generated / temporary
+reports/.tmp_slices/
+*.log
+.DS_Store
+Thumbs.db

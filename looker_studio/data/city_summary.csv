@@ -1,0 +1,13 @@
+delivery_city,orders,delivered,returned,lost,breached,avg_aging_hours
+Sylhet,134,92,37,5,50,37.31
+Dhaka,114,81,28,5,46,39.64
+Chattogram,60,34,19,7,29,42.66
+Mymensingh,60,40,17,3,24,37.86
+Rajshahi,57,40,13,4,21,35.03
+Cumilla,51,39,8,4,18,35.11
+Khulna,50,33,15,2,23,41.31
+Gazipur,44,27,14,3,17,41.2
+Narayanganj,38,24,12,2,13,41.48
+Bogura,36,25,10,1,10,34.04
+Barishal,33,22,8,3,20,43.14
+Feni,23,16,7,0,11,38.54
